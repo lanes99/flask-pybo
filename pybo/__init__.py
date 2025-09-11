@@ -5,8 +5,6 @@ import markdown
 from markupsafe import Markup
 from sqlalchemy import MetaData
 
-import config
-
 naming_convention = {
     "ix": "ix_%(column_0_label)s",
     "uq": "uq_%(table_name)s%(column_0_name)s",
@@ -20,8 +18,7 @@ migrate = Migrate()
 
 def create_app():
     app = Flask(__name__)
-    app.config.from_object(config)
-
+    app.config.from_envvar('APP_CONFIG_FILE')
     # ORM
     db.init_app(app)
     if app.config['SQLALCHEMY_DATABASE_URI'].startswith('sqlite'):
